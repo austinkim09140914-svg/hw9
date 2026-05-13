@@ -620,5 +620,16 @@ with gr.Blocks(title="Bomber Escape RL") as demo:
     reset_btn.click(reset_all, inputs=None, outputs=[state, image, info])
 
 if __name__ == "__main__":
+    import os
 
-    demo.launch(server_name="127.0.0.1", server_port=7860)
+    port = int(os.environ.get("PORT", "10000"))
+
+    print("====================================")
+    print("RENDER PORT =", port)
+    print("Launching Gradio on 0.0.0.0")
+    print("====================================")
+
+    demo.queue().launch(
+        server_name="0.0.0.0",
+        server_port=port
+    )
